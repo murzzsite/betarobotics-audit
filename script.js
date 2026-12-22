@@ -37,13 +37,41 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape') clos
 
 const form = document.getElementById('leadForm');
 const status = document.getElementById('formStatus');
+const fallback = document.createElement('div');
+fallback.className = 'form-fallback';
+fallback.hidden = true;
+const telegramDraft = document.createElement('a');
+telegramDraft.className = 'button button-quiet';
+telegramDraft.target = '_blank';
+telegramDraft.rel = 'noopener';
+telegramDraft.textContent = 'Отправить через Telegram ↗';
+const emailDraft = document.createElement('a');
+emailDraft.className = 'button button-quiet';
+emailDraft.textContent = 'Отправить по почте';
+fallback.append(telegramDraft, emailDraft);
+form.appendChild(fallback);
+
 function showStatus(text, error = false) {
   status.textContent = text;
   status.classList.toggle('error', error);
 }
 
+function showFallback(fields) {
+  const draft = [
+    'Заявка на ИТ-аудит BetaRobotics',
+    'Имя: ' + fields.name.value.trim(),
+    'Контакт: ' + fields.phone.value.trim(),
+    'Компания: ' + fields.company.value.trim(),
+    'Описание системы: ' + fields.message.value.trim()
+  ].join('\n');
+  telegramDraft.href = 'https://t.me/Millionary?text=' + encodeURIComponent(draft);
+  emailDraft.href = 'mailto:hello@bero.pro?subject=' + encodeURIComponent('Заявка на ИТ-аудит') + '&body=' + encodeURIComponent(draft);
+  fallback.hidden = false;
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  fallback.hidden = true;
   const fields = form.elements;
   const invalid = [fields.name, fields.phone, fields.consent].filter(field => {
     const invalidField = field.type === 'checkbox' ? !field.checked : field.value.trim().length < 2;
@@ -58,23 +86,40 @@ form.addEventListener('submit', async event => {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   showStatus('Отправляем заявку…');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(LEAD_ENDPOINT, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
       body: JSON.stringify({
         name: fields.name.value.trim(), phone: fields.phone.value.trim(),
         'Компания': fields.company.value.trim(), 'Описание системы': fields.message.value.trim(),
         'Согласие на обработку ПД': 'да', _gotcha: fields._gotcha.value
       })
     });
+    if (response.status === 412) {
+      showStatus('Автоматическая отправка сейчас недоступна. Данные сохранены в форме. Откройте готовое сообщение в Telegram или почте и отправьте его.', true);
+      showFallback(fields);
+      return;
+    }
     if (!response.ok) throw new Error(String(response.status));
     const result = await response.json();
     if (!result.ok) throw new Error('delivery');
     form.reset();
     showStatus('Заявка отправлена. Свяжемся с вами по указанному контакту.');
   } catch {
-    showStatus('Не удалось отправить заявку. Свяжитесь с нами по указанным контактам или в Telegram.', true);
+    showStatus('Не удалось отправить заявку автоматически. Данные сохранены в форме. Выберите Telegram или почту, чтобы отправить готовое сообщение.', true);
+    showFallback(fields);
   } finally {
+    clearTimeout(timer);
     button.disabled = false;
+  }
+});
+
+form.addEventListener('input', () => {
+  if (!fallback.hidden) {
+    fallback.hidden = true;
+    showStatus('Данные изменились. Нажмите «Отправить заявку» для повторной попытки.');
   }
 });
