@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИТ-аудит систем и легаси-кода | BetaRobotics</title>
+  <meta name="description" content="ИТ-аудит существующих систем для бизнеса и госсектора. Карта проекта, граф зависимостей, технический долг, риски и план рефакторинга с доказательствами.">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ИТ-аудит систем и легаси-кода | BetaRobotics">
+  <meta property="og:description" content="Узнайте, что происходит внутри вашей системы и какие изменения безопасно запланировать.">
+  <meta property="og:url" content="https://murzzsite.github.io/betarobotics-audit/">
+  <link rel="canonical" href="https://murzzsite.github.io/betarobotics-audit/">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"ИТ-аудит систем и легаси-кода","serviceType":"ИТ-аудит","provider":{"@type":"Organization","name":"BetaRobotics","legalName":"ООО БетаРоботикс","url":"https://bero.pro/","telephone":"+7 812 604-50-20","email":"hello@bero.pro","sameAs":["https://vk.com/betarobotics"]},"areaServed":"Россия","url":"https://murzzsite.github.io/betarobotics-audit/"}</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#top">К содержанию</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="BetaRobotics, на главную"><img src="assets/logo-mark.webp" alt="" width="29" height="32"><span>BetaRobotics</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">Меню</button>
+      <nav id="nav" aria-label="Разделы сайта"><a href="#audit">Что получит команда</a><a href="#process">Этапы</a><a href="#services">Услуги</a><a href="#faq">Вопросы</a></nav>
+      <a class="button button-small" href="#contact">Обсудить аудит</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="client-type"><span></span>ИТ-аудит для бизнеса и госсектора</p>
+        <h1 id="heroTitle">Разберём вашу систему <em>до строки кода.</em></h1>
+        <p class="intro">Найдём зависимости, технический долг и зоны риска. Соберём карту проекта и план рефакторинга, по которому команда сможет двигаться дальше.</p>
+        <div class="actions"><a class="button" href="#contact">Обсудить свою систему</a><a class="button button-quiet" href="https://t.me/BetaRobotics_bot" target="_blank" rel="noopener">Получить гайд в боте</a></div>
+        <p class="hero-note">Первый шаг: 30-минутная встреча с демонстрацией карты зависимостей и итогового отчёта.</p>
+      </div>
+      <figure class="map" aria-labelledby="mapTitle">
+        <div class="map-header"><div><figcaption id="mapTitle">Карта зависимостей</figcaption><span>Интерактивная иллюстрация на условной системе</span></div><div class="map-status"><i></i> Выберите модуль</div></div>
+        <div class="diagram" id="diagram">
+          <svg class="edges" viewBox="0 0 600 322" preserveAspectRatio="none" aria-hidden="true">
+            <path data-edge="web" d="M300 78 V148"/><path data-edge="billing" d="M300 200 V238 H100 V274"/><path data-edge="crm" d="M300 200 V274"/><path data-edge="storage" d="M300 200 V238 H500 V274"/><path data-edge="billing-storage" d="M100 291 V315 H500 V291"/>
+          </svg>
+          <button type="button" class="node node-web" data-node="web" aria-pressed="false"><span>01</span>Веб-интерфейс</button>
+          <button type="button" class="node node-api" data-node="api" aria-pressed="true"><span>02</span>Сервис API</button>
+          <button type="button" class="node node-billing" data-node="billing" aria-pressed="false"><span>03</span>Платежи</button>
+          <button type="button" class="node node-crm" data-node="crm" aria-pressed="false"><span>04</span>CRM</button>
+          <button type="button" class="node node-storage" data-node="storage" aria-pressed="false"><span>05</span>Хранилище</button>
+        </div>
+        <div class="map-insight" id="mapInsight" aria-live="polite"><div><span class="insight-label" id="insightLabel">02 · Сервис API</span><strong id="insightTitle">Проверяем связи модулей</strong></div><p id="insightText">Смотрим, какие сценарии затрагивает изменение API и где нужны отдельные проверки перед релизом.</p></div>
+      </figure>
+    </section>
+    <div class="trust wrap" aria-label="Компания в цифрах">
+      <div><strong>2019</strong><span>год основания</span></div><div><strong>120+</strong><span>реализованных проектов</span></div><div><strong>25</strong><span>специалистов</span></div><div class="trust-status"><span class="status-mark" aria-hidden="true">✓</span><span>Аккредитованная ИТ-компания Минцифры</span></div>
+    </div>
+    <section class="section wrap problem" aria-labelledby="problemTitle">
+      <div><p class="section-label">Когда нужен аудит</p><h2 id="problemTitle">Система работает. Но каждое изменение стало рискованным.</h2><p class="intro-small">Особенно если продукт развивается несколько лет и знания об архитектуре распределены между людьми, репозиториями и документацией.</p></div>
+      <div class="symptoms">
+        <article><div><h3>Правки ломают соседние сценарии</h3><p>Зависимости компонентов не видны до того, как изменение становится проблемой.</p></div></article>
+        <article><div><h3>Знания уходят вместе с разработчиком</h3><p>Поддержка и ввод новых сотрудников требуют всё больше времени.</p></div></article>
+        <article><div><h3>Технический долг растёт без приоритетов</h3><p>Команда понимает, что улучшения нужны, но трудно решить, за какой участок браться первым.</p></div></article>
+      </div>
+    </section>
+    <section class="section audit" id="audit" aria-labelledby="auditTitle">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-label">Результат аудита</p><h2 id="auditTitle">Карта системы и материалы для команды.</h2></div><p>Каждый вывод связываем с доказательством: от строки кода до влияния на модуль и бизнес-сценарий.</p></div>
+        <div class="deliverables">
+          <article><h3>Карта проекта</h3><p>Компоненты, границы ответственности, интеграции и граф зависимостей.</p></article>
+          <article><h3>Реестр рисков</h3><p>Технический долг, связанные сценарии и приоритеты исправлений.</p></article>
+          <article><h3>План рефакторинга</h3><p>Последовательность работ, которую можно передать текущей команде.</p></article>
+          <article><h3>Документация</h3><p>Структурированные материалы по ГОСТ 34 и доказательства выводов.</p></article>
+        </div>
+        <div class="proof"><h3>Как обосновываем вывод</h3><ol><li><b>Код</b><span>Находим конкретный участок</span></li><li><b>Модуль</b><span>Определяем его связи</span></li><li><b>Последствие</b><span>Показываем затронутый сценарий</span></li><li><b>Действие</b><span>Предлагаем порядок изменений</span></li></ol></div>
+      </div>
+    </section>
+    <section class="section wrap process" id="process" aria-labelledby="processTitle">
+      <div><p class="section-label">Как работаем</p><h2 id="processTitle">От знакомства до плана изменений</h2><p class="intro-small">Аудит проходит без внесения правок в код. Объём и сроки согласуем после разбора системы.</p><a class="button" href="#contact">Назначить первую встречу</a></div>
+      <ol class="timeline">
+        <li><span>01</span><div><h3>Разбираем задачу</h3><p>Показываем пример отчёта, уточняем цели, систему и ограничения.</p></div></li>
+        <li><span>02</span><div><h3>Согласуем контур</h3><p>Определяем границы аудита, нужные материалы и порядок безопасного доступа.</p></div></li>
+        <li><span>03</span><div><h3>Исследуем систему</h3><p>Изучаем архитектуру, зависимости, код и документацию.</p></div></li>
+        <li><span>04</span><div><h3>Передаём карту и рекомендации</h3><p>Обсуждаем риски, показываем доказательства и планируем последовательность изменений.</p></div></li>
+      </ol>
+    </section>
+    <section class="section wrap services" id="services" aria-labelledby="servicesTitle">
+      <div class="section-heading"><div><p class="section-label">Услуги и продукты</p><h2 id="servicesTitle">От аудита к реализации</h2></div><p>После аудита можно продолжить развитие с BetaRobotics или передать план своей команде. Стоимость определяем по объёму задачи.</p></div>
+      <div class="service-list">
+        <article class="service-main"><div><h3>ИТ-аудит и легаси-код</h3><p>Карта зависимостей, технический долг, риски и приоритеты рефакторинга.</p></div><strong>от 200 тыс. ₽</strong></article>
+        <article><div><h3>Заказная разработка</h3><p>Корпоративные системы, веб- и мобильные приложения.</p></div><strong>от 600 тыс. ₽</strong></article>
+        <article><div><h3>ИИ-агенты и документный ИИ</h3><p>Автоматизация процессов, извлечение данных из PDF и чертежей.</p></div><strong>от 1 млн ₽</strong></article>
+        <article><div><h3>Система обработки смет</h3><p>Собственный продукт для работы с данными и проверкой смет.</p></div><strong>от 500 тыс. ₽</strong></article>
+      </div>
+      <p class="price-note">Указаны стартовые бюджеты. Итоговое предложение формируем индивидуально после согласования работ.</p>
+    </section>
+    <section class="section references" aria-labelledby="referencesTitle">
+      <div class="wrap"><div class="section-heading"><div><p class="section-label">Опыт команды</p><h2 id="referencesTitle">Работаем со сложными ИТ-проектами.</h2></div><p>Госсектор, транспорт и крупные ИТ-компании. Среди заказчиков BetaRobotics:</p></div>
+        <div class="client-names" aria-label="Заказчики"><span>РЖД</span><span>Росавтодор</span><span>Правительство Москвы</span><span>ГК «Астра»</span><span>VK</span></div>
+        <a class="text-link" href="https://bero.pro/projects" target="_blank" rel="noopener">Посмотреть проекты компании на bero.pro ↗</a>
+      </div>
+    </section>
+    <section class="section wrap faq" id="faq" aria-labelledby="faqTitle">
+      <div><p class="section-label">Частые вопросы</p><h2 id="faqTitle">Прежде чем давать доступ к системе</h2></div>
+      <div class="questions">
+        <details><summary>У нас есть своя команда. Что добавит внешний аудит?</summary><p>Внешние специалисты фиксируют карту системы и проверяют зависимости, которые легко пропустить при ежедневной разработке. Отчёт и план можно передать своей команде.</p></details>
+        <details><summary>Нужно ли передавать исходный код?</summary><p>Контур и формат доступа согласуем заранее. Во время аудита не вносим правки в код и не раскрываем исходники и данные третьим сторонам.</p></details>
+        <details><summary>Сколько времени займёт аудит?</summary><p>Обычно речь идёт о нескольких неделях. Точный объём и сроки зависят от масштаба системы и доступны после первого обсуждения.</p></details>
+        <details><summary>Что если после аудита нужны доработки?</summary><p>Вы получите последовательный план. Его может реализовать ваша команда, либо мы отдельно обсудим разработку и поддержку.</p></details>
+        <details><summary>Можно ли работать удалённо?</summary><p>Да, работаем по всей России. Офис компании в Санкт-Петербурге, работаем также с заказчиками в Москве.</p></details>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-grid">
+        <div><p class="section-label">Обсудим вашу архитектуру</p><h2 id="contactTitle">С какой системой работаете?</h2><p>Расскажите о задаче, ключевых ограничениях и том, что хотите понять с помощью аудита. На первой встрече определим следующий шаг.</p><div class="contact-links"><a href="tel:+78126045020">+7 (812) 604-50-20</a><a href="mailto:hello@bero.pro">hello@bero.pro</a><a href="https://t.me/Millionary" target="_blank" rel="noopener">Написать эксперту в Telegram ↗</a><a href="https://t.me/BetaRobotics_bot" target="_blank" rel="noopener">Получить гайд в боте ↗</a></div></div>
+        <form class="form" id="leadForm" novalidate><label>Имя<input name="name" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться"></label><label>Телефон, почта или Telegram<input name="phone" required maxlength="100" placeholder="Удобный контакт"></label><label>Компания<input name="company" autocomplete="organization" maxlength="120" placeholder="Название организации"></label><label>Кратко о системе<textarea name="message" rows="4" maxlength="1200" placeholder="Что нужно проверить или изменить?"></textarea></label><div class="honeypot" aria-hidden="true"><label>Оставьте пустым<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div><label class="consent"><input name="consent" type="checkbox" required><span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">условиям обработки и политике конфиденциальности</a>.</span></label><button class="button button-submit" type="submit">Отправить заявку</button><p class="form-status" id="formStatus" role="status" aria-live="polite"></p></form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-grid"><div><a class="brand" href="#top"><img src="assets/logo-mark.webp" alt="" width="29" height="32">BetaRobotics</a><p>ООО «БетаРоботикс», ИНН 7805754684.</p></div><div><p>Санкт-Петербург, ул. Львовская, д. 27, стр. 1, офис 1401.</p><p><a href="https://bero.pro/" target="_blank" rel="noopener">Основной сайт</a> · <a href="https://vk.com/betarobotics" target="_blank" rel="noopener">ВКонтакте</a> · <a href="privacy.html">Конфиденциальность</a></p></div></div></footer>
+</body>
+</html>
