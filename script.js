@@ -73,7 +73,7 @@ form.addEventListener('submit', async event => {
     form.reset();
     showStatus('Заявка отправлена. Свяжемся с вами по указанному контакту.');
   } catch {
-    showStatus('Не удалось отправить заявку. Свяжитесь с нами по контактам слева или в Telegram.', true);
+    showStatus('Не удалось отправить заявку. Свяжитесь с нами по указанным контактам или в Telegram.', true);
   } finally {
     button.disabled = false;
   }
